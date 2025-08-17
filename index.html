@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>right click</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+      }
+      #container {
+        width: auto;
+        height: auto;
+        position: absolute;
+      }
+      #contextMenu {
+      }
+      .contextItem {
+        list-style-type: none;
+        padding: 0.5rem;
+        padding: 0.5rem 2rem;
+        background-color: darkgrey;
+      }
+      .contextItem:hover {
+        background-color: cadetblue;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container"></div>
+    <script>
+      const container = document.getElementById("container");
+      //
+
+      let openContextMenu = (e) => {
+        container.innerHTML = "";
+        let contextMenu = document.createElement("div");
+        contextMenu.id = "contextMenu";
+        e.preventDefault();
+        contextMenu.innerHTML =
+          "<ul><li class='contextItem'>item-1</li><li class='contextItem'>item-2</li><li class='contextItem'>item-3</li><li class='contextItem'>item-4</li></ul>";
+        container.style.left = `${e.pageX}px`;
+        container.style.top = `${e.pageY}px`;
+        container.appendChild(contextMenu);
+
+        //
+      };
+      let closeContextMenu = (e) => {
+        container.innerHTML = "";
+      };
+      //
+      window.addEventListener("contextmenu", openContextMenu);
+      window.addEventListener("click", closeContextMenu);
+    </script>
+  </body>
+</html>
